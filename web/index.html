@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#060c14" />
+    <title>J.A.R.V.I.S. • Personal assistant</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="identity"><img src="mark.svg" width="39" alt="" /><strong>J.A.R.V.I.S.</strong></div>
+      <button id="online"><i class="dot"></i><span>Connecting</span></button>
+      <div class="spacer"></div>
+      <div class="clock"><time id="time"></time><span id="date"></span></div>
+      <nav>
+        <button id="sound" title="Read responses aloud" data-icon="volume-2"></button>
+        <button id="history" title="Chat history" data-icon="history"></button>
+        <button id="settings" title="Settings" data-icon="settings"></button>
+      </nav>
+    </header>
+    <main>
+      <aside id="left">
+        <section>
+          <h2>
+            <i data-icon="activity"></i>System<span class="spacer"></span><span class="live"></span>
+          </h2>
+          <div class="meters"></div>
+          <div id="disk"><i data-icon="hard-drive"></i>Free space<b></b></div>
+        </section>
+        <section>
+          <h2><i data-icon="zap"></i>Quick commands</h2>
+          <div class="quick">
+            <button data-cmd="Weather in ">
+              <i data-icon="cloud-sun"></i>Weather<i data-icon="arrow-up-right"></i>
+            </button>
+            <button data-cmd="Search for ">
+              <i data-icon="globe"></i>Web search<i data-icon="arrow-up-right"></i>
+            </button>
+            <button data-cmd="Open ">
+              <i data-icon="panels-top-left"></i>Open app<i data-icon="arrow-up-right"></i>
+            </button>
+            <button data-cmd="System status">
+              <i data-icon="scan-line"></i>System report<i data-icon="arrow-up-right"></i>
+            </button>
+          </div>
+        </section>
+      </aside>
+      <article>
+        <div id="stage">
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <button id="core" aria-label="Record one voice message"></button>
+        </div>
+        <div id="intro">
+          <div id="state" aria-live="polite">
+            <i data-icon="audio-lines"></i><span>Standing by</span>
+            <button
+              id="interrupt"
+              aria-label="Stop speaking"
+              aria-keyshortcuts="Escape"
+              title="Stop speaking and keep the conversation open (Esc)"
+              hidden
+            >
+              <i data-icon="square"></i>Stop<kbd>Esc</kbd>
+            </button>
+          </div>
+          <h1>Hello, <em>sir.</em></h1>
+          <div id="hint">How may I help you today?</div>
+        </div>
+        <div id="conversation">
+          <div class="row">
+            <h2>Conversation</h2>
+            <button id="new"><i data-icon="plus"></i>New chat</button>
+          </div>
+          <div id="messages" role="log"></div>
+        </div>
+        <footer>
+          <form id="compose">
+            <button
+              id="mic"
+              type="button"
+              data-icon="mic"
+              title="Record one voice message (Alt + M)"
+            ></button>
+            <textarea
+              rows="1"
+              placeholder="Type a message…"
+              aria-label="Message"
+              maxlength="4000"
+            ></textarea>
+            <button id="send" title="Send message" data-icon="arrow-up"></button>
+          </form>
+          <div class="sub">
+            <button id="wake"><i data-icon="radio"></i><span>Hey Jarvis</span><b></b></button
+            ><button id="endConversation" hidden>End chat</button
+            ><button id="help"><i data-icon="circle-help"></i>Help</button>
+          </div>
+        </footer>
+      </article>
+      <aside id="right">
+        <section>
+          <h2>
+            <i data-icon="bell"></i>Reminders<button
+              id="addReminder"
+              title="Add reminder"
+              data-icon="plus"
+            ></button>
+          </h2>
+          <div id="reminders" class="items"></div>
+        </section>
+        <section>
+          <h2>
+            <i data-icon="notebook-pen"></i>Notes<button
+              id="addNote"
+              title="Add note"
+              data-icon="plus"
+            ></button>
+          </h2>
+          <div id="notes" class="items"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2></h2>
+        <button id="close" data-icon="x" title="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
