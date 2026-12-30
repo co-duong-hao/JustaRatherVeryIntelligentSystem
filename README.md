@@ -1,98 +1,98 @@
-# J.A.R.V.I.S. cho Windows
+# J.A.R.V.I.S. for Windows
 
-Trợ lý cá nhân dùng tiếng Anh, chạy trên máy. Giao diện, bộ lệnh Windows và phần giọng nói được viết riêng. Phần hội thoại dùng `OllamaEngine.stream` và kiểu tin nhắn của [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/tree/dfb05ada8108f03825737678cd9640b4a8fdbe85), kết nối Qwen3 4B Instruct qua Ollama.
+An English-speaking personal assistant that runs locally. The dashboard, Windows controls and voice integration are implemented in this project. Conversation uses `OllamaEngine.stream` and message types from [OpenJarvis](https://github.com/open-jarvis/OpenJarvis/tree/dfb05ada8108f03825737678cd9640b4a8fdbe85), connecting to Qwen3 4B Instruct through Ollama.
 
-## Dùng ngay
+## Get started
 
-1. Khi biểu tượng **J** ở khay hệ thống đang chờ từ gọi, nói **“Hey Jarvis, tell me about Mars.”** Nếu Jarvis chưa chạy, nhấp đúp **JARVIS.cmd** để khởi động. Mic nền hoạt động cả khi đóng [bảng điều khiển](http://127.0.0.1:8765/).
-2. Hỏi tiếp bằng tiếng Anh, chẳng hạn **“How big is it?”**. Bạn có thể nói xen vào lúc Jarvis đang trả lời. Chỉ cần gọi tên một lần khi bắt đầu cuộc trò chuyện, không cần bấm nút hay chờ tiếng bíp. Dừng khoảng một giây ở cuối mỗi câu.
-3. Mặc định, sau 60 giây im lặng Jarvis trở về trạng thái chờ. Nói **“Keep listening”** để bỏ giới hạn thời gian riêng cho cuộc trò chuyện này. Để lưu lựa chọn cho các lần sau, vào **Settings → Return to standby after** và chọn 30 giây, 1 phút, 2 phút, 5 phút hoặc **Never**.
-4. Nói **“Go to sleep”**, **“End conversation”** hoặc **“Goodbye”** để kết thúc. Bạn cũng có thể bấm **End chat** trên trang hoặc chọn **End conversation** ở khay hệ thống. Lần gọi tiếp theo bắt đầu cuộc trò chuyện mới. Khóa màn hình, đổi mic hoặc phát hay thu âm trên bảng điều khiển cũng kết thúc phiên nền.
+1. When the **J** system tray icon is waiting for the wake phrase, say **“Hey Jarvis, tell me about Mars.”** If Jarvis is not running, double-click **JARVIS.cmd** to start it. The background microphone stays active when the [dashboard](http://127.0.0.1:8765/) is closed.
+2. Continue in English, for example **“How big is it?”** You can speak while Jarvis is answering. Say the wake phrase once at the beginning of a conversation, then speak without pressing a button or waiting for a tone. Pause for about a second at the end of each request.
+3. By default, Jarvis returns to standby after 60 seconds of silence. Say **“Keep listening”** to remove the timeout for the current conversation. To change the saved setting, open **Settings → Return to standby after** and choose 30 seconds, 1 minute, 2 minutes, 5 minutes or **Never**.
+4. Say **“Go to sleep”**, **“End conversation”** or **“Goodbye”** to finish. You can also select **End chat** on the dashboard or **End conversation** in the system tray. The next wake phrase starts a new conversation. Locking the screen, changing the microphone, or playing or recording audio through the dashboard also ends the background session.
 
-## Ngắt lời khi Jarvis đang nói
+## Interrupting Jarvis
 
-Với câu hỏi thông thường, hãy nói thẳng câu tiếp theo. Jarvis dừng đọc và giữ ngữ cảnh. Với **lệnh điều khiển máy tính** nói chồng lên giọng Jarvis, bạn cần nhắc lại lệnh sau khi Jarvis ngừng nói. Ví dụ, nếu bạn nói “Open Chrome” khi Jarvis đang trả lời, hãy nhắc lại “Open Chrome” khi loa đã im. Cách này giúp tránh việc Jarvis thực hiện lệnh do tiếng vọng từ loa.
+For ordinary questions, simply ask the next question. Jarvis stops speaking and keeps the conversation context. If you say a **computer control command** while Jarvis is speaking, repeat it after the assistant stops. For example, if you say “Open Chrome” during a reply, say “Open Chrome” again once the speaker is quiet. This reduces the chance of a speaker echo triggering a command.
 
-Bạn cũng có thể bấm **Stop** hoặc nhấn **Esc** khi trang điều khiển đang được chọn, hay chọn **Stop speaking** trên biểu tượng J ở khay hệ thống. Dừng đọc không hoàn tác thao tác Windows đã thực hiện.
+You can also select **Stop** or press **Esc** while the dashboard is focused, or choose **Stop speaking** from the J system tray icon. Stopping speech does not undo Windows actions already performed.
 
-Jarvis không xác thực người nói. Tiếng người khác hoặc âm thanh phát từ loa có thể ngắt lời hoặc kích hoạt lệnh. Dùng tai nghe nếu có tiếng vọng. Tắt mic nền khi cần riêng tư hoặc khi rời máy.
+Jarvis does not authenticate the speaker. Other people's voices or sound from speakers may interrupt it or trigger commands. Use headphones if you hear echo. Turn off the background microphone when you need privacy or leave the computer.
 
-## Gửi một tin nhắn trên trình duyệt
+## Send one message in the browser
 
-Nhấn lõi sáng, nút mic hoặc **Alt + M** để nói một câu. Cho phép trang dùng micrô khi trình duyệt hỏi. Nghỉ một giây hoặc nhấn mic lần nữa để gửi. **Esc** hủy ghi âm hoặc dừng đọc. Để gõ tin nhắn, nhấn **Enter** để gửi và **Shift + Enter** để xuống dòng. Biểu tượng lịch sử ở góc trên cho phép mở lại hoặc xóa từng cuộc trò chuyện.
+Select the glowing core, the microphone button or **Alt + M** to speak one message. Allow the page to use the microphone when prompted. Pause for a second or select the microphone again to send. **Esc** cancels recording or stops playback. To type a message, press **Enter** to send and **Shift + Enter** for a new line. The history icon at the top lets you reopen or delete conversations.
 
-Mỗi lượt nói ở chế độ nền dài tối đa khoảng 22 giây. Jarvis đọc tối đa 520 ký tự trong phiên nền và 900 ký tự trên trình duyệt. Chọn **Settings → Preview voice** để nghe thử.
+Each background voice request can last up to approximately 22 seconds. Jarvis reads up to 520 characters in a background session and 900 characters in the browser. Select **Settings → Preview voice** to hear the voice.
 
-## Chạy nền và khởi động cùng Windows
+## Background operation and Windows startup
 
-Bản trên máy này đã được cấu hình tự chạy khi tài khoản Windows hiện tại đăng nhập. Đóng tab vẫn giữ mic nền. Bấm mũi tên **^** ở khay hệ thống để tìm biểu tượng **J**, bấm đúp để mở bảng điều khiển hoặc bấm phải để chọn các mục sau.
+This installation has been configured to start when the current Windows account signs in. Closing the browser tab leaves the background microphone active. Select the **^** arrow in the system tray to find the **J** icon. Double-click it to open the dashboard or right-click it for these options.
 
-- **Listen for Hey Jarvis** bật hoặc tắt mic nền. Cũng có thể nhấn công tắc trên trang hoặc gọi “Hey Jarvis” rồi nói “Turn off the microphone”. Lựa chọn được lưu qua lần mở sau. Khi mic đã tắt, cần dùng chuột để bật lại.
-- **Start at sign-in** quản lý lối tắt Windows Startup của tài khoản hiện tại. Để chuyển thư mục dự án, tắt mục này trước rồi bật lại sau khi cài ở đường dẫn mới. Có thể kiểm tra bằng `.venv\Scripts\python.exe startup.py` và thêm `--enable` hoặc `--disable` để thay đổi.
-- **Quit J.A.R.V.I.S.** hoặc **Stop.cmd** dừng máy chủ và mic, giữ nguyên Ollama và tùy chọn tự khởi động. Nhắc việc quá hạn trong lúc ngủ, tắt máy hoặc thoát sẽ hiện khi chương trình chạy lại.
+- **Listen for Hey Jarvis** turns the background microphone on or off. You can also use the dashboard switch or say “Hey Jarvis” followed by “Turn off the microphone”. The choice persists across restarts. When the microphone is off, use the mouse to turn it back on.
+- **Start at sign-in** manages the Windows Startup shortcut for the current account. If you move the project folder, turn this option off first and enable it again after installing at the new path. Check it with `.venv\Scripts\python.exe startup.py` and add `--enable` or `--disable` to change it.
+- **Quit J.A.R.V.I.S.** or **Stop.cmd** stops the server and microphone while leaving Ollama and the startup preference unchanged. Reminders that became due while the computer was asleep, shut down or the assistant was closed appear when the program runs again.
 
-Trợ lý dùng mic Windows mặc định khi màn hình mở khóa. Kiểm tra tên thiết bị trong Settings trên bảng điều khiển. Nếu không nghe được, kiểm tra đầu vào và quyền mic cho ứng dụng máy tính trong Windows rồi bật lại mic nền.
+The assistant uses the default Windows microphone while the screen is unlocked. Check the device name in the dashboard Settings. If it cannot hear you, check the input device and desktop app microphone permissions in Windows, then re-enable the background microphone.
 
-## Điều khiển Windows bằng mic nền
+## Control Windows with your voice
 
-Mỗi lượt đọc một lệnh. Khi Jarvis đang nói, hãy chờ Jarvis dừng rồi nhắc lại lệnh điều khiển máy tính.
+Give one command per turn. If you speak a computer control command while Jarvis is talking, wait for it to stop and repeat the command.
 
-| Tác vụ | Câu lệnh |
+| Task | Commands |
 | --- | --- |
-| Ứng dụng | Open Chrome · Open Edge · Open Notepad · Open settings · Open Downloads · Open Jarvis |
-| Cửa sổ | Switch windows · Minimise window · Maximise window · Snap left · Snap right · Show desktop |
-| Trình duyệt | Open a new tab · Next tab · Previous tab · Go back · Refresh · Reopen closed tab |
-| Âm thanh và màn hình | Set volume to forty percent · Increase volume · Mute · Unmute · Lower brightness · Take a screenshot |
-| Phát nhạc | Pause music · Play music · Next track · Previous track |
-| Con trỏ | Show grid · Select cell 25 · Move mouse right 20 · Move mouse to screen 2 · Hide grid |
-| Tương tác | Click · Right click · Double click · Scroll down · Scroll up |
-| Soạn thảo | Type hello · Select all · Copy · Paste · Save file · Undo |
-| Hệ thống | Lock computer · Shut down computer · Restart computer |
+| Applications | Open Chrome · Open Edge · Open Notepad · Open settings · Open Downloads · Open Jarvis |
+| Windows | Switch windows · Minimise window · Maximise window · Snap left · Snap right · Show desktop |
+| Browser | Open a new tab · Next tab · Previous tab · Go back · Refresh · Reopen closed tab |
+| Sound and display | Set volume to forty percent · Increase volume · Mute · Unmute · Lower brightness · Take a screenshot |
+| Music playback | Pause music · Play music · Next track · Previous track |
+| Pointer | Show grid · Select cell 25 · Move mouse right 20 · Move mouse to screen 2 · Hide grid |
+| Interaction | Click · Right click · Double click · Scroll down · Scroll up |
+| Editing | Type hello · Select all · Copy · Paste · Save file · Undo |
+| System | Lock computer · Shut down computer · Restart computer |
 
-Lưới có 60 ô mỗi màn hình và tự ẩn sau 45 giây. Chọn ô chỉ di chuyển con trỏ. Kiểm tra vị trí rồi nói “Click”. Phím tắt phụ thuộc ứng dụng đang chọn. Nhấp chuột có thể kích hoạt ngay nút dưới con trỏ. Các lệnh gõ, dán, cắt, xóa, Enter, đóng cửa sổ hoặc tab, khóa, tắt và khởi động lại cần xác nhận trực tiếp trên máy. Hộp thoại mặc định chọn Không.
+The grid has 60 cells per screen and hides automatically after 45 seconds. Selecting a cell only moves the pointer. Check its position and then say “Click”. Keyboard shortcuts depend on the active application. Clicking may immediately activate the item under the pointer. Typing, pasting, cutting, deleting, pressing Enter, closing a window or tab, locking, shutting down and restarting require confirmation on the computer. The confirmation dialog defaults to No.
 
-Có thể mở thêm ứng dụng có tên khớp chính xác với một lối tắt Start Menu trỏ tới tệp thực thi. Ứng dụng chạy quyền quản trị, màn hình bảo mật và các chương trình có phím tắt riêng có thể không nhận lệnh. Không thực thi mã tùy ý.
+You can also open an application whose name exactly matches a Start menu shortcut pointing to an executable. Applications running as administrator, security screens and programs with their own keyboard shortcuts may not accept commands. Arbitrary code is not executed.
 
-## Thử các lệnh
+## Try these requests
 
-| Nhập hoặc nói | Kết quả |
+| Type or say | Result |
 | --- | --- |
-| Help me learn Python in a week | Trao đổi với AI trên máy |
-| Take a note, buy coffee | Lưu thông tin giữa các phiên |
-| Read my notes | Đọc danh sách đã lưu |
-| Remind me to stretch in twenty minutes | Hẹn giờ và báo bằng hộp thoại Windows |
-| Remind me to call home at 8 AM tomorrow | Đặt giờ theo đồng hồ Windows |
-| Show my reminders | Liệt kê nhắc việc |
-| System status | Đọc CPU, RAM, dung lượng trống và thời gian hoạt động |
-| Open Notepad | Mở ứng dụng đã có trên máy |
-| Weather in London | Tra địa điểm và dự báo trong ngày từ [Open-Meteo](https://open-meteo.com/) |
-| Search for OpenJarvis Stanford | Trả về trích đoạn và đường dẫn web |
+| Help me learn Python in a week | Chat with the local AI |
+| Take a note, buy coffee | Save information between sessions |
+| Read my notes | Read saved notes |
+| Remind me to stretch in twenty minutes | Set a timer and show a Windows dialog |
+| Remind me to call home at 8 AM tomorrow | Schedule a reminder using the Windows clock |
+| Show my reminders | List reminders |
+| System status | Read CPU, RAM, free disk space and uptime |
+| Open Notepad | Open an installed application |
+| Weather in London | Look up the location and daily forecast from [Open-Meteo](https://open-meteo.com/) |
+| Search for OpenJarvis Stanford | Return web excerpts and links |
 
-Có thể chọn ngày giờ bất kỳ bằng dấu **+** ở bảng Reminders. Lệnh chỉ có giờ được hiểu là lần kế tiếp đồng hồ chỉ giờ đó. Dấu kiểm ở mỗi mục xóa nhắc việc khỏi danh sách. Ghi chú có thể xóa bằng biểu tượng thùng rác.
+Use the **+** button in Reminders to select a date and time. A command containing only a time refers to the next occurrence of that time. The check mark removes a reminder from the list. Notes can be deleted with the trash icon.
 
-Danh sách mở nhanh gồm Máy tính, Notepad, Explorer, VS Code (nếu đã cài), YouTube, Google, Gmail, GitHub, Spotify và Facebook. Chỉ các lệnh được nhận ra từ câu nhập trực tiếp mới thực hiện thao tác. Phản hồi do AI tạo không được chuyển thành lệnh hệ điều hành. Kiểm tra bảng nhắc việc sau khi đọc lệnh bằng giọng nói.
+The quick-open list includes Calculator, Notepad, Explorer, VS Code when installed, YouTube, Google, Gmail, GitHub, Spotify and Facebook. Only commands recognized from direct input perform actions. AI-generated responses are not converted into operating system commands. Check the reminders panel after setting a reminder by voice.
 
-## Dữ liệu và kết nối
+## Data and connectivity
 
-- Máy chủ chỉ lắng nghe tại `127.0.0.1:8765`. Ollama dùng `127.0.0.1:11434`. Không cần API key. Không chuyển tiếp các cổng này ra mạng.
-- Sau khi tải mô hình, hội thoại, giọng nói, ghi chú, nhắc việc và đo tài nguyên hoạt động cục bộ. Tìm kiếm gửi truy vấn tới dịch vụ tìm kiếm, thời tiết gửi tên địa điểm và tọa độ thành phố tới Open-Meteo. Mở website dùng kết nối của trình duyệt.
-- Lịch sử, ghi chú, nhắc việc nằm trong `data/jarvis.sqlite`, không mã hóa. Người có quyền truy cập tài khoản Windows hoặc chương trình cục bộ có thể đọc chúng. Xóa chat không xóa ghi chú. Ghi chú đã xóa có thể vẫn xuất hiện trong hội thoại cũ.
-- Âm thanh chỉ được xử lý trong RAM. openWakeWord nhận từ gọi trên CPU, Whisper nhận phần lệnh sau đó. Các lệnh Windows xử lý trực tiếp trong desktop.py không lưu trong hội thoại. Những câu chuyển sang hội thoại, ghi chú, tra cứu và nhắc việc được lưu như tin nhắn. AI sử dụng tối đa 8 lượt gần đây trong cuộc trò chuyện và một phần ghi chú gần nhất. Kiểm tra lại các thông tin quan trọng.
-- Đây là bản tích hợp chọn lọc, không bật tác tử shell, truy cập tài khoản email, điều khiển nhà thông minh hay tự động thực hiện giao dịch.
+- The server listens only on `127.0.0.1:8765`. Ollama uses `127.0.0.1:11434`. No API key is needed. Do not forward these ports to the network.
+- Once models are downloaded, conversation, speech, notes, reminders and system monitoring run locally. Web search sends queries to a search service. Weather lookup sends the location name and city coordinates to Open-Meteo. Opening a website uses the browser's network connection.
+- History, notes and reminders are stored unencrypted in `data/jarvis.sqlite`. Anyone with access to the Windows account or local programs can read them. Deleting a chat does not delete notes. Deleted notes may still appear in older conversations.
+- Audio is processed in RAM. openWakeWord detects the wake phrase on the CPU and Whisper transcribes the request that follows. Windows commands handled directly in `desktop.py` are not saved in conversation history. Requests sent to chat, notes, search and reminders are saved as messages. The AI uses up to eight recent turns in the conversation and a portion of recent notes. Verify important information.
+- This integration does not enable a shell agent, email account access, smart home control or automatic transactions.
 
-## Cài lại trên Windows
+## Install on Windows
 
-Cần [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) và [Ollama](https://ollama.com/). Giữ thư mục `upstream` hoặc clone dự án kèm submodule. Chạy **Setup.cmd** để tạo môi trường Python 3.12, cài các phiên bản trong `requirements.txt`, tải giọng nói và mô hình. Tệp lớn có thể tải tiếp sau khi ngắt. Chạy lại Setup khi mạng ổn định. Cần khoảng 4–5 GB trống nếu bắt đầu từ đầu.
+Install [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/) and [Ollama](https://ollama.com/). Keep the `upstream` directory or clone the project with its submodule. Run **Setup.cmd** to create a Python 3.12 environment, install the pinned dependencies in `requirements.txt`, and download the voice and models. Large downloads can resume after interruption. Run Setup again when the connection is stable. A fresh installation needs approximately 4–5 GB of free space.
 
-- [openWakeWord của David Scripka](https://github.com/dscripka/openWakeWord) dùng mô hình Hey Jarvis v0.1 và hai mô hình trích đặc trưng từ bản v0.5.1. Các mô hình huấn luyện sẵn dùng [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), dành cho mục đích phi thương mại.
-- Mô hình hội thoại [Qwen3 4B Instruct](https://ollama.com/library/qwen3:4b-instruct) do Ollama quản lý. Ngữ cảnh 4096 token, tối đa 900 token trả lời.
-- Nhận giọng [faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) trên CPU INT8. Tổng hợp giọng [Piper en_GB-jarvis-high](https://huggingface.co/vishalrao8/piper-jarvis-high) của cộng đồng, mô phỏng giọng J.A.R.V.I.S. bằng tiếng Anh–Anh. Hai tệp trọng số được kiểm SHA-256 khi cài.
-- OpenJarvis giữ giấy phép trong `upstream/LICENSE`. Biểu tượng Lucide, phông Manrope và Space Grotesk dùng các giấy phép trong `web/`. Giao diện không cần CDN hay Node khi chạy.
-- Nếu giao diện không mở, xem `data/server.log` và kiểm tra cổng 8765. Nếu trạng thái báo thiếu mô hình, chạy `ollama list` và `ollama pull qwen3:4b-instruct` hoặc mở lại Setup. Lần hỏi hoặc nói đầu tiên có thể chậm do nạp mô hình.
+- [openWakeWord by David Scripka](https://github.com/dscripka/openWakeWord) uses the Hey Jarvis v0.1 model and two feature extraction models from v0.5.1. The pretrained models use [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) and are intended for non-commercial use.
+- The conversation model is [Qwen3 4B Instruct](https://ollama.com/library/qwen3:4b-instruct), managed by Ollama. It uses a 4096-token context and up to 900 response tokens.
+- Speech recognition uses [faster-whisper-small](https://huggingface.co/Systran/faster-whisper-small) on CPU with INT8. Speech synthesis uses the community [Piper en_GB-jarvis-high](https://huggingface.co/vishalrao8/piper-jarvis-high), a British English J.A.R.V.I.S.-inspired voice. Both model weights are checked against SHA-256 hashes during installation.
+- OpenJarvis retains its license in `upstream/LICENSE`. Lucide icons and the Manrope and Space Grotesk fonts use the licenses in `web/`. The dashboard does not require a CDN or Node at runtime.
+- If the dashboard does not open, check `data/server.log` and port 8765. If a model is missing, run `ollama list` and `ollama pull qwen3:4b-instruct` or run Setup again. The first question or spoken response may be slow while models load.
 
-## Kiểm thử
+## Tests
 
-Chạy ở PowerShell trong thư mục này. Hai biến môi trường bật kiểm thử với mô hình thật. Bỏ qua hai dòng đầu để chạy các bài kiểm thử không cần mô hình. Dữ liệu thử nằm trong thư mục tạm, không gửi âm thanh ra ngoài, không bật micrô.
+Run these commands in PowerShell from the project directory. The environment variables enable tests with the actual local models. Omit the first two lines to run tests that do not require the models. Test data stays in a temporary directory. Tests do not send audio externally or enable the microphone.
 
 ```powershell
 $env:JARVIS_LIVE = '1'
